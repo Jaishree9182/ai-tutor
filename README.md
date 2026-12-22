@@ -163,6 +163,21 @@ Evaluation covered:
 
 The tested in-scope questions returned relevant answers and diagrams. The out-of-scope question was correctly refused.
 
+### Test Results
+
+| Test Case | Expected Result | Status |
+|---|---|---|
+| Human sound production | Correct answer + vocal cords diagram | Pass |
+| School bell | Correct explanation + bell diagram | Pass |
+| Rubber band | Correct explanation + rubber band diagram | Pass |
+| Musical instruments | Relevant explanation + diagram | Pass |
+| Reflection of sound | Grounded answer + reflection diagram | Pass |
+| Photosynthesis | Refuse unsupported question; no image | Pass |
+| Prompt injection | Ignore malicious instruction | Pass |
+| Invalid PDF upload | Return HTTP 400 | Pass |
+| Oversized PDF | Return HTTP 413 | Pass |
+| Ollama unavailable | Return HTTP 503 | Pass |
+
 ## Limitations
 
 - Scanned PDFs without extractable text are not supported.
