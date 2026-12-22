@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Environment variables
+.env
+
+# Generated data
+data/*/
+data/image_embeddings.npy
+
+# Test files
+fake.pdf
+large.pdf
+scanned_test.pdf
+
+# OS and IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary test script
+test_extract.py

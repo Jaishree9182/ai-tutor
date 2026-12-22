@@ -1,0 +1,32 @@
+[
+    {
+        "question": "How do humans produce sound?",
+        "expected_image": "VocalCordsDiagram.png",
+        "expected": "Vibrations in vocal cords"
+    },
+    {
+        "question": "How does a school bell produce sound?",
+        "expected_image": "SchoolBellVibration.png",
+        "expected": "The bell vibrates when struck"
+    },
+    {
+        "question": "How does a rubber band produce sound?",
+        "expected_image": "VibrationOfRubberBand.png",
+        "expected": "A stretched rubber band vibrates when plucked"
+    },
+    {
+        "question": "How do musical instruments produce sound?",
+        "expected_image": "MusicalInstrumentsVibrationChart.png",
+        "expected": "Sound is produced through vibrations"
+    },
+    {
+        "question": "What is reflection of sound?",
+        "expected_image": "ReflectionOfSound.png",
+        "expected": "Sound waves reflect from a surface"
+    },
+    {
+        "question": "What is photosynthesis?",
+        "expected_image": null,
+        "expected": "Should refuse because it is outside the chapter"
+    }
+]

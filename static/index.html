@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Tutor</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fb;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .upload-section,
+        .chat-section {
+            margin-top: 25px;
+        }
+
+        input,
+        button {
+            padding: 12px;
+            margin-top: 10px;
+        }
+
+        button {
+            cursor: pointer;
+            background: #315efb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+
+        #chatBox {
+            margin-top: 20px;
+        }
+
+        .message {
+            background: #f0f2f8;
+            padding: 15px;
+            margin: 12px 0;
+            border-radius: 8px;
+            white-space: pre-wrap;
+        }
+
+        .diagram {
+            max-width: 100%;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+
+        .status {
+            color: #555;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Tutor</h1>
+        <p>Upload your chapter and ask questions.</p>
+
+        <div class="upload-section">
+            <h3>Upload Chapter PDF</h3>
+
+            <input type="file" id="pdfFile" accept=".pdf">
+
+            <button onclick="uploadPDF()">Upload PDF</button>
+
+            <p id="uploadStatus" class="status"></p>
+        </div>
+
+        <hr>
+
+        <div class="chat-section">
+            <h3>Ask Your Question</h3>
+
+            <input type="text" id="question" placeholder="Ask something about your chapter..." style="width: 75%;">
+
+            <button onclick="sendQuestion()">Ask</button>
+
+            <div id="chatBox"></div>
+        </div>
+
+    </div>
+
+    <script>
+
+        let topicId = null;
+
+        async function uploadPDF() {
+
+            const fileInput = document.getElementById("pdfFile");
+            const status = document.getElementById("uploadStatus");
+
+            if (!fileInput.files.length) {
+                status.textContent = "Please select a PDF first.";
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+
+            status.textContent = "Uploading and processing PDF...";
+
+            try {
+                const response = await fetch("/upload", {
+                    method: "POST",
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.detail || "Upload failed");
+                }
+
+                topicId = result.topicId;
+
+                status.textContent =
+                    `Uploaded! Pages: ${result.totalPages}, Chunks: ${result.totalChunks}`;
+
+            } catch (error) {
+                status.textContent = error.message;
+            }
+        }
+
+
+        async function sendQuestion() {
+
+            const questionInput = document.getElementById("question");
+            const chatBox = document.getElementById("chatBox");
+
+            const question = questionInput.value.trim();
+
+            if (!topicId) {
+                alert("Please upload a chapter first.");
+                return;
+            }
+
+            if (!question) return;
+
+            chatBox.innerHTML += `
+            <div class="message">
+                <strong>You:</strong> ${escapeHTML(question)}
+            </div>
+        `;
+
+            questionInput.value = "";
+
+            try {
+                const response = await fetch("/chat", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        topicId: topicId,
+                        question: question
+                    })
+                });
+
+                const result = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(result.detail || "Chat failed");
+                }
+
+                const answerDiv = document.createElement("div");
+                answerDiv.className = "message";
+
+                const answer = document.createElement("p");
+                answer.innerHTML = "<strong>AI Tutor:</strong> ";
+                answer.appendChild(document.createTextNode(result.answer));
+                answerDiv.appendChild(answer);
+
+                if (result.sources?.length) {
+                    const sourceText = result.sources
+                        .map(source => `Page ${source.page}`)
+                        .join(", ");
+
+                    const source = document.createElement("small");
+                    source.textContent = "Sources: " + sourceText;
+                    answerDiv.appendChild(source);
+                }
+
+
+
+                if (result.image) {
+                    const image = document.createElement("img");
+
+                    image.className = "diagram";
+                    image.alt = result.image.title || "Related diagram";
+
+                    image.onload = () => {
+                        console.log("Image loaded successfully!");
+                    };
+
+                    image.onerror = () => {
+                        console.error("Image failed:", image.src);
+                        image.alt = "Unable to load diagram";
+                    };
+
+                    image.src = "/static/images/" + encodeURIComponent(result.image.filename);
+
+                    answerDiv.appendChild(image);
+                }
+
+                chatBox.appendChild(answerDiv);
+
+            } catch (error) {
+                chatBox.innerHTML += `<p>${escapeHTML(error.message)}</p>`;
+            }
+        }
+
+
+        function escapeHTML(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+    </script>
+
+</body>
+
+</html>

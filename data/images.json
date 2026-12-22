@@ -1,0 +1,81 @@
+[
+    {
+        "id": "img1",
+        "filename": "CompressionAndRefraction.png",
+        "title": "Compression and Refraction of Sound",
+        "keywords": [
+            "compression",
+            "refraction",
+            "sound waves",
+            "longitudinal waves",
+            "medium"
+        ],
+        "description": "Diagram related to the behaviour of sound waves as they travel through a medium, illustrating the labelled compression and refraction concepts."
+    },
+    {
+        "id": "img2",
+        "filename": "MusicalInstrumentsVibrationChart.png",
+        "title": "Vibrations in Musical Instruments",
+        "keywords": [
+            "musical instruments",
+            "vibration",
+            "sound production",
+            "guitar",
+            "tabla",
+            "flute"
+        ],
+        "description": "Chart showing how different musical instruments produce sound through vibrations. Useful for explaining that vibrating objects generate sound."
+    },
+    {
+        "id": "img3",
+        "filename": "ReflectionOfSound.png",
+        "title": "Reflection of Sound",
+        "keywords": [
+            "reflection",
+            "sound",
+            "echo",
+            "reflected sound",
+            "sound waves"
+        ],
+        "description": "Diagram illustrating the reflection of sound waves from a surface, useful for explaining echoes and the laws of reflection of sound."
+    },
+    {
+        "id": "img4",
+        "filename": "SchoolBellVibration.png",
+        "title": "Vibrating School Bell",
+        "keywords": [
+            "school bell",
+            "vibration",
+            "sound production",
+            "striking",
+            "sound"
+        ],
+        "description": "Illustration of a school bell producing sound when struck. The bell vibrates, causing the surrounding air to vibrate and carry sound."
+    },
+    {
+        "id": "img5",
+        "filename": "VibrationOfRubberBand.png",
+        "title": "Vibration of a Rubber Band",
+        "keywords": [
+            "rubber band",
+            "vibration",
+            "sound production",
+            "frequency",
+            "pitch"
+        ],
+        "description": "Diagram showing a stretched rubber band vibrating when plucked, demonstrating how vibrations produce sound."
+    },
+    {
+        "id": "img6",
+        "filename": "VocalCordsDiagram.png",
+        "title": "Human Vocal Cords",
+        "keywords": [
+            "vocal cords",
+            "larynx",
+            "human voice",
+            "speech",
+            "sound production"
+        ],
+        "description": "Diagram of the human vocal cords inside the larynx, explaining how air passing through causes the vocal cords to vibrate and produce sound."
+    }
+]
