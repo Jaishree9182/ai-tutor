@@ -4,121 +4,1197 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Tutor</title>
+    <title>AI Tutor — Cozy Study Space</title>
 
     <style>
+        :root {
+            --bg: #F7F4FC;
+            --surface: #FFFFFF;
+            --lilac: #E8E1F5;
+            --lilac-soft: #F1ECF9;
+            --lilac-border: #D9CEEC;
+            --sage: #DCEAE1;
+            --sage-deep: #4A6B57;
+            --peach: #F8E8DC;
+            --peach-deep: #8C5A3C;
+            --text: #514765;
+            --text-muted: #7C7290;
+            --border: #E9E2F3;
+            --shadow-soft: 0 4px 20px rgba(81, 71, 101, 0.06);
+            --shadow-card: 0 2px 10px rgba(81, 71, 101, 0.05);
+            --error-bg: #FCECEB;
+            --error-text: #944A47;
+            --error-border: #F2CFCB;
+            --radius: 18px;
+            --radius-sm: 12px;
+            --max-width: 840px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6fb;
             margin: 0;
-            padding: 30px;
+            padding: 0;
+            height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
         }
 
-        .container {
-            max-width: 800px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
+        .app {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(232, 225, 245, 0.85) 0%, transparent 42%),
+                radial-gradient(circle at 86% 16%, rgba(214, 232, 247, 0.82) 0%, transparent 40%),
+                radial-gradient(circle at 22% 84%, rgba(250, 224, 234, 0.8) 0%, transparent 42%),
+                radial-gradient(circle at 82% 82%, rgba(216, 240, 228, 0.82) 0%, transparent 42%),
+                linear-gradient(135deg, #F7F4FC 0%, #FDF4F7 34%, #F2F8FC 68%, #F3FAF6 100%);
         }
 
-        h1 {
-            text-align: center;
+        /* Dreamy Animated Pastel Backdrop */
+        .pastel-backdrop {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
         }
 
-        .upload-section,
-        .chat-section {
-            margin-top: 25px;
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(48px);
+            opacity: 0.48;
+            will-change: transform;
+            animation: driftOrb 24s ease-in-out infinite alternate;
         }
 
-        input,
-        button {
-            padding: 12px;
-            margin-top: 10px;
+        .bg-orb.lavender {
+            width: 340px;
+            height: 340px;
+            background: #DDD1F6;
+            top: -80px;
+            left: -70px;
+            animation-duration: 26s;
         }
 
-        button {
+        .bg-orb.blue {
+            width: 320px;
+            height: 320px;
+            background: #CBE3F8;
+            top: 8%;
+            right: -90px;
+            animation-duration: 30s;
+            animation-delay: -6s;
+        }
+
+        .bg-orb.pink {
+            width: 300px;
+            height: 300px;
+            background: #F9D8E5;
+            bottom: -70px;
+            left: 10%;
+            animation-duration: 28s;
+            animation-delay: -10s;
+        }
+
+        .bg-orb.mint {
+            width: 330px;
+            height: 330px;
+            background: #CBE9DA;
+            bottom: -90px;
+            right: 6%;
+            animation-duration: 32s;
+            animation-delay: -4s;
+        }
+
+        .bg-float {
+            position: absolute;
+            opacity: 0.42;
+            will-change: transform, opacity;
+            animation: floatSlow 18s ease-in-out infinite;
+        }
+
+        .bg-float.cloud-1 {
+            top: 13%;
+            left: 5%;
+            animation-duration: 24s;
+        }
+
+        .bg-float.cloud-2 {
+            top: 24%;
+            right: 7%;
+            animation-duration: 28s;
+            animation-delay: -8s;
+        }
+
+        .bg-float.cloud-3 {
+            bottom: 20%;
+            left: 8%;
+            animation-duration: 26s;
+            animation-delay: -12s;
+        }
+
+        .bg-float.book-1 {
+            top: 52%;
+            right: 4%;
+            opacity: 0.36;
+            animation-duration: 21s;
+            animation-delay: -5s;
+        }
+
+        .bg-float.flower-1 {
+            bottom: 14%;
+            right: 12%;
+            opacity: 0.4;
+            animation-duration: 19s;
+            animation-delay: -3s;
+        }
+
+        .bg-float.pencil-1 {
+            top: 38%;
+            left: 3%;
+            opacity: 0.34;
+            animation-duration: 22s;
+            animation-delay: -9s;
+        }
+
+        .bg-twinkle {
+            position: absolute;
+            opacity: 0.55;
+            animation: twinkleSlow 7s ease-in-out infinite;
+        }
+
+        .bg-twinkle.s1 { top: 16%; left: 26%; animation-delay: 0s; }
+        .bg-twinkle.s2 { top: 11%; right: 24%; animation-delay: -2s; }
+        .bg-twinkle.s3 { top: 44%; left: 14%; animation-delay: -4s; }
+        .bg-twinkle.s4 { top: 62%; right: 18%; animation-delay: -1.5s; }
+        .bg-twinkle.s5 { bottom: 26%; left: 24%; animation-delay: -3.5s; }
+        .bg-twinkle.s6 { bottom: 32%; right: 28%; animation-delay: -5s; }
+
+        @keyframes driftOrb {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(28px, 22px) scale(1.06); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            50% { transform: translateY(-14px) translateX(8px) rotate(2deg); }
+        }
+
+        @keyframes twinkleSlow {
+            0%, 100% { opacity: 0.28; transform: scale(0.92); }
+            50% { opacity: 0.72; transform: scale(1.08); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .bg-orb,
+            .bg-float,
+            .bg-twinkle {
+                animation: none;
+            }
+        }
+
+        /* Ensure main app layers sit cleanly above backdrop */
+        .header,
+        .chat-scroll,
+        .composer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Top Navigation Bar */
+        .header {
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 20px;
+            z-index: 10;
+        }
+
+        .header-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 38px;
+            border-radius: 13px;
+            background: var(--lilac);
+            border: 1px solid var(--lilac-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(81, 71, 101, 0.06);
+        }
+
+        .brand-text h1 {
+            margin: 0;
+            font-size: 16.5px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .brand-badge {
+            font-size: 10.5px;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 999px;
+            background: var(--sage);
+            color: var(--sage-deep);
+            letter-spacing: 0.01em;
+        }
+
+        .brand-text p {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Compact PDF Upload Area */
+        .upload-card {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 6px 5px 10px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            flex-wrap: wrap;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .upload-card:hover {
+            border-color: var(--lilac-border);
+        }
+
+        .upload-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .file-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            border-radius: 9px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 12.5px;
+            font-weight: 500;
             cursor: pointer;
-            background: #315efb;
-            color: white;
-            border: none;
-            border-radius: 6px;
+            max-width: 195px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
         }
 
-        #chatBox {
-            margin-top: 20px;
+        .file-label:hover {
+            background: var(--lilac-soft);
+            border-color: var(--lilac-border);
         }
 
-        .message {
-            background: #f0f2f8;
-            padding: 15px;
-            margin: 12px 0;
-            border-radius: 8px;
-            white-space: pre-wrap;
+        .file-input {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+            pointer-events: none;
         }
 
-        .diagram {
-            max-width: 100%;
-            margin-top: 12px;
-            border-radius: 8px;
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-upload {
+            background: var(--sage);
+            color: var(--sage-deep);
+            border-color: #C7DDD0;
+        }
+
+        .btn-upload:hover:not(:disabled) {
+            background: #CFE2D6;
+            box-shadow: 0 2px 8px rgba(74, 107, 87, 0.14);
+        }
+
+        .btn-send {
+            background: var(--text);
+            color: #FFFFFF;
+            padding: 9px 18px;
+            border-radius: 12px;
+            font-size: 13.5px;
+        }
+
+        .btn-send:hover:not(:disabled) {
+            background: #423954;
+            box-shadow: 0 3px 10px rgba(81, 71, 101, 0.22);
+        }
+
+        .status-row {
+            max-width: var(--max-width);
+            margin: 6px auto 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .status {
-            color: #555;
+            margin: 0;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            padding: 3px 10px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status:empty {
+            display: none;
+        }
+
+        .status.success {
+            background: var(--sage);
+            color: var(--sage-deep);
+        }
+
+        .status.error {
+            background: var(--error-bg);
+            color: var(--error-text);
+        }
+
+        .status.info {
+            background: var(--peach);
+            color: var(--peach-deep);
+        }
+
+        /* Scrollable Conversational Area */
+        .chat-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding: 26px 20px 18px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .chat-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .chat-scroll::-webkit-scrollbar-thumb {
+            background: var(--lilac-border);
+            border-radius: 999px;
+        }
+
+        .chat-thread {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        /* Welcoming Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 28px 20px 36px;
+            margin: 12px auto;
+            max-width: 520px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero-illustration {
+            width: 240px;
+            height: 165px;
+            margin: 0 auto 10px;
+            display: block;
+        }
+
+        .empty-state h2 {
+            margin: 4px 0 8px;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+
+        .empty-state p {
+            margin: 0 auto;
             font-size: 14px;
+            color: var(--text-muted);
+            max-width: 390px;
+        }
+
+        .empty-tips {
+            margin-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tip-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        .tip-pill.lilac {
+            background: var(--lilac-soft);
+        }
+
+        .tip-pill.sage {
+            background: var(--sage);
+            color: var(--sage-deep);
+        }
+
+        .tip-pill.peach {
+            background: var(--peach);
+            color: var(--peach-deep);
+        }
+
+        /* Message Rows & Bubbles */
+        .message-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            width: 100%;
+            animation: fadeSlideIn 0.22s ease-out;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-row.user {
+            justify-content: flex-end;
+        }
+
+        .message-row.assistant {
+            justify-content: flex-start;
+        }
+
+        .ai-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 11px;
+            background: var(--peach);
+            border: 1px solid #EBD6C6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-bottom: 2px;
+        }
+
+        .bubble {
+            max-width: 80%;
+            padding: 13px 17px;
+            border-radius: var(--radius);
+            font-size: 14.5px;
+            line-height: 1.62;
+            word-wrap: break-word;
+            box-shadow: var(--shadow-card);
+        }
+
+        .message-row.user .bubble {
+            background: var(--lilac);
+            color: var(--text);
+            border: 1px solid var(--lilac-border);
+            border-bottom-right-radius: 6px;
+            white-space: pre-wrap;
+        }
+
+        .message-row.assistant .bubble {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 6px;
+        }
+
+        .message-row.assistant.error .bubble {
+            background: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text);
+        }
+
+        .answer-text {
+            margin: 0;
+            white-space: pre-wrap;
+        }
+
+        /* Inline Retrieved Diagrams */
+        .diagram-wrapper {
+            margin-top: 13px;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            background: var(--bg);
+        }
+
+        .diagram {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .diagram-caption {
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+        }
+
+        /* Source Page References */
+        .sources {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--lilac-border);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .sources-label {
+            font-weight: 600;
+            margin-right: 2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .source-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--lilac-soft);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 2px;
+        }
+
+        .typing-indicator span {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            animation: softBounce 1.35s infinite ease-in-out;
+        }
+
+        .typing-indicator span:nth-child(1) {
+            background: #B8A5DC;
+        }
+
+        .typing-indicator span:nth-child(2) {
+            background: #9CC2AB;
+            animation-delay: 0.16s;
+        }
+
+        .typing-indicator span:nth-child(3) {
+            background: #E5BBA0;
+            animation-delay: 0.32s;
+        }
+
+        @keyframes softBounce {
+            0%, 80%, 100% {
+                transform: translateY(0);
+                opacity: 0.45;
+            }
+            40% {
+                transform: translateY(-4px);
+                opacity: 1;
+            }
+        }
+
+        /* Fixed Bottom Composer */
+        .composer {
+            flex-shrink: 0;
+            padding: 12px 20px 18px;
+            background: linear-gradient(to top, rgba(247, 244, 252, 0.82) 55%, rgba(247, 244, 252, 0));
+        }
+
+        .composer-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 7px 7px 16px;
+            border: 1px solid var(--lilac-border);
+            border-radius: 18px;
+            background: var(--surface);
+            box-shadow: var(--shadow-soft);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .composer-inner:focus-within {
+            border-color: #B9A7DC;
+            box-shadow: 0 4px 18px rgba(81, 71, 101, 0.1);
+        }
+
+        .composer-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            background: transparent;
+            font-size: 14.5px;
+            font-family: inherit;
+            color: var(--text);
+            padding: 7px 0;
+            min-width: 0;
+        }
+
+        .composer-input::placeholder {
+            color: #9D93B0;
+        }
+
+        .composer-hint {
+            max-width: var(--max-width);
+            margin: 7px auto 0;
+            text-align: center;
+            font-size: 11.5px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 680px) {
+            .header {
+                padding: 10px 14px;
+            }
+
+            .header-inner {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .upload-card {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .file-label {
+                flex: 1;
+                max-width: none;
+            }
+
+            .chat-scroll {
+                padding: 18px 14px 12px;
+            }
+
+            .empty-state {
+                padding: 22px 16px 26px;
+            }
+
+            .hero-illustration {
+                width: 200px;
+                height: 140px;
+            }
+
+            .bubble {
+                max-width: 88%;
+            }
+
+            .composer {
+                padding: 10px 14px 14px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="app">
 
-        <h1>AI Tutor</h1>
-        <p>Upload your chapter and ask questions.</p>
+        <!-- Soft Animated Pastel Background -->
+        <div class="pastel-backdrop" aria-hidden="true">
+            <div class="bg-orb lavender"></div>
+            <div class="bg-orb blue"></div>
+            <div class="bg-orb pink"></div>
+            <div class="bg-orb mint"></div>
 
-        <div class="upload-section">
-            <h3>Upload Chapter PDF</h3>
+            <!-- Floating Pastel Clouds -->
+            <svg class="bg-float cloud-1" width="110" height="52" viewBox="0 0 110 52" fill="none">
+                <path d="M22 44h66a16 16 0 0 0 2-31.9A22 22 0 0 0 49 10a17 17 0 0 0-27 12A14 14 0 0 0 22 44Z" fill="#FFFFFF" fill-opacity="0.78"/>
+            </svg>
+            <svg class="bg-float cloud-2" width="130" height="60" viewBox="0 0 130 60" fill="none">
+                <path d="M26 50h78a18 18 0 0 0 2-35.9A25 25 0 0 0 58 12a19 19 0 0 0-31 13A16 16 0 0 0 26 50Z" fill="#FFFFFF" fill-opacity="0.72"/>
+            </svg>
+            <svg class="bg-float cloud-3" width="96" height="46" viewBox="0 0 96 46" fill="none">
+                <path d="M18 39h60a14 14 0 0 0 1-28A19 19 0 0 0 42 10a15 15 0 0 0-23 11A12 12 0 0 0 18 39Z" fill="#FFFFFF" fill-opacity="0.74"/>
+            </svg>
 
-            <input type="file" id="pdfFile" accept=".pdf">
+            <!-- Subtle Educational Doodles -->
+            <svg class="bg-float book-1" width="44" height="36" viewBox="0 0 44 36" fill="none">
+                <path d="M22 9c-3.5-2.5-8.5-3.2-14-2v21c5.5-1.2 10.5-.5 14 2 3.5-2.5 8.5-3.2 14-2V7c-5.5-1.2-10.5-.5-14 2Z" fill="#FFFFFF" fill-opacity="0.75" stroke="#B8A5DC" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M22 9v21" stroke="#B8A5DC" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <svg class="bg-float flower-1" width="34" height="34" viewBox="0 0 34 34" fill="none">
+                <circle cx="17" cy="9" r="5" fill="#F8D8E6"/>
+                <circle cx="25" cy="15" r="5" fill="#F8D8E6"/>
+                <circle cx="22" cy="24" r="5" fill="#F8D8E6"/>
+                <circle cx="12" cy="24" r="5" fill="#F8D8E6"/>
+                <circle cx="9" cy="15" r="5" fill="#F8D8E6"/>
+                <circle cx="17" cy="17" r="4.2" fill="#F8E8DC"/>
+            </svg>
+            <svg class="bg-float pencil-1" width="38" height="16" viewBox="0 0 38 16" fill="none" style="transform: rotate(-18deg);">
+                <rect x="2" y="4" width="26" height="8" rx="3" fill="#DCEEF9" stroke="#8FB4D1" stroke-width="1.4"/>
+                <path d="M28 4l7 4-7 4V4Z" fill="#FFFFFF" stroke="#8FB4D1" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
 
-            <button onclick="uploadPDF()">Upload PDF</button>
-
-            <p id="uploadStatus" class="status"></p>
+            <!-- Tiny Twinkling Stars & Sparkles -->
+            <svg class="bg-twinkle s1" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#C9B8E6"/>
+            </svg>
+            <svg class="bg-twinkle s2" width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1l1.3 3.7L12 6l-3.7 1.3L7 11 5.7 7.3 2 6l3.7-1.3L7 1Z" fill="#9CC9B2"/>
+            </svg>
+            <svg class="bg-twinkle s3" width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <circle cx="6" cy="6" r="3" fill="#F2BFD3"/>
+            </svg>
+            <svg class="bg-twinkle s4" width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M8 1l1.6 4.4L14 7l-4.4 1.6L8 13l-1.6-4.4L2 7l4.4-1.6L8 1Z" fill="#A9CEE9"/>
+            </svg>
+            <svg class="bg-twinkle s5" width="13" height="13" viewBox="0 0 13 13" fill="none">
+                <path d="M6.5 1l1.2 3.3L11 5.5 7.7 6.7 6.5 10 5.3 6.7 2 5.5l3.3-1.2L6.5 1Z" fill="#F0C7B0"/>
+            </svg>
+            <svg class="bg-twinkle s6" width="11" height="11" viewBox="0 0 11 11" fill="none">
+                <circle cx="5.5" cy="5.5" r="2.6" fill="#C9B8E6"/>
+            </svg>
         </div>
 
-        <hr>
+        <!-- Top Navigation & Compact PDF Upload -->
+        <header class="header">
+            <div class="header-inner">
+                <div class="brand">
+                    <div class="brand-mark" aria-hidden="true">
+                        <!-- Minimal pastel sparkle/lightbulb mark -->
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 3.5a5.5 5.5 0 0 0-3.2 10c.55.4.9 1.05.9 1.75V16h4.6v-.75c0-.7.35-1.35.9-1.75A5.5 5.5 0 0 0 12 3.5Z" fill="#F8E8DC" stroke="#514765" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path d="M10 18.5h4M10.7 20.8h2.6" stroke="#514765" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="19" cy="5.5" r="1.2" fill="#9CC2AB"/>
+                            <circle cx="5" cy="7" r="1" fill="#C9B8E6"/>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <h1>AI Tutor <span class="brand-badge">Study Space</span></h1>
+                        <p>Your calm companion for learning chapters</p>
+                    </div>
+                </div>
 
-        <div class="chat-section">
-            <h3>Ask Your Question</h3>
+                <div class="upload-card">
+                    <span class="upload-icon" aria-hidden="true">
+                        <!-- Small open-book SVG illustration -->
+                        <svg width="26" height="22" viewBox="0 0 28 24" fill="none">
+                            <path d="M14 6.5C11.8 4.9 8.6 4.4 5 5.2v12.6c3.6-.8 6.8-.3 9 1.3 2.2-1.6 5.4-2.1 9-1.3V5.2c-3.6-.8-6.8-.3-9 1.3Z" fill="#FFFFFF" stroke="#514765" stroke-width="1.4" stroke-linejoin="round"/>
+                            <path d="M14 6.5V19" stroke="#514765" stroke-width="1.4" stroke-linecap="round"/>
+                            <path d="M7.5 8.8c1.6-.2 3.1 0 4.3.6M7.5 12c1.6-.2 3.1 0 4.3.6" stroke="#B8A5DC" stroke-width="1.3" stroke-linecap="round"/>
+                            <path d="M20.5 8.8c-1.6-.2-3.1 0-4.3.6M20.5 12c-1.6-.2-3.1 0-4.3.6" stroke="#9CC2AB" stroke-width="1.3" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <label for="pdfFile" class="file-label" id="fileLabel">Choose chapter PDF...</label>
+                    <input type="file" id="pdfFile" class="file-input" accept=".pdf">
+                    <button type="button" id="uploadBtn" class="btn btn-upload" onclick="uploadPDF()">Upload PDF</button>
+                </div>
+            </div>
 
-            <input type="text" id="question" placeholder="Ask something about your chapter..." style="width: 75%;">
+            <div class="status-row">
+                <p id="uploadStatus" class="status"></p>
+            </div>
+        </header>
 
-            <button onclick="sendQuestion()">Ask</button>
+        <!-- Scrollable Chat Area -->
+        <main class="chat-scroll" id="chatScroll">
+            <div class="chat-thread" id="chatBox">
 
-            <div id="chatBox"></div>
-        </div>
+                <div class="empty-state" id="emptyState">
+                    <!-- Original flat-vector pastel study illustration -->
+                    <svg class="hero-illustration" viewBox="0 0 280 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <!-- Soft backdrop blob -->
+                        <ellipse cx="140" cy="108" rx="112" ry="70" fill="#E8E1F5" fill-opacity="0.55"/>
+                        <circle cx="205" cy="54" r="24" fill="#F8E8DC" fill-opacity="0.8"/>
+
+                        <!-- Subtle stars -->
+                        <path d="M62 46l1.8 4.2L68 52l-4.2 1.8L62 58l-1.8-4.2L56 52l4.2-1.8L62 46Z" fill="#C9B8E6"/>
+                        <path d="M224 88l1.4 3.1 3.1 1.4-3.1 1.4-1.4 3.1-1.4-3.1-3.1-1.4 3.1-1.4 1.4-3.1Z" fill="#9CC2AB"/>
+                        <circle cx="96" cy="36" r="2.5" fill="#E5BBA0"/>
+                        <circle cx="176" cy="30" r="2" fill="#B8A5DC"/>
+                        <circle cx="48" cy="96" r="2" fill="#9CC2AB"/>
+
+                        <!-- Desk lamp -->
+                        <ellipse cx="202" cy="142" rx="18" ry="5" fill="#D9CEEC"/>
+                        <path d="M202 140l-4-44-16-24" stroke="#514765" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M168 62c6-9 18-11 26-5l-24 22c-6-5-7-11-2-17Z" fill="#F8E8DC" stroke="#514765" stroke-width="2" stroke-linejoin="round"/>
+                        <!-- Warm lamp glow -->
+                        <path d="M170 79l-26 60h52l-16-50" fill="#F8E8DC" fill-opacity="0.4"/>
+
+                        <!-- Stack of books -->
+                        <rect x="82" y="128" width="84" height="16" rx="5" fill="#DCEAE1" stroke="#514765" stroke-width="2"/>
+                        <line x1="94" y1="136" x2="152" y2="136" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+                        <rect x="88" y="112" width="76" height="16" rx="5" fill="#F8E8DC" stroke="#514765" stroke-width="2"/>
+                        <line x1="99" y1="120" x2="150" y2="120" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+                        <rect x="96" y="97" width="62" height="15" rx="5" fill="#E8E1F5" stroke="#514765" stroke-width="2"/>
+                        <line x1="106" y1="104.5" x2="146" y2="104.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+
+                        <!-- Potted plant -->
+                        <path d="M62 119h22l-3 22a4 4 0 0 1-4 3.5H69a4 4 0 0 1-4-3.5l-3-22Z" fill="#F8E8DC" stroke="#514765" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M73 119v-17" stroke="#514765" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M73 108c-9-1-15-8-14-16 8 0 14 7 14 16Z" fill="#DCEAE1" stroke="#514765" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M73 103c9-1 15-8 14-16-8 0-14 7-14 16Z" fill="#DCEAE1" stroke="#514765" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M73 99c-4-7-3-14 2-19 5 5 4 13-2 19Z" fill="#C4DEC9" stroke="#514765" stroke-width="1.8" stroke-linejoin="round"/>
+
+                        <!-- Cute pencil resting on desk -->
+                        <rect x="116" y="148" width="44" height="7" rx="3" fill="#F8E8DC" stroke="#514765" stroke-width="1.6"/>
+                        <path d="M160 148l7 3.5-7 3.5v-7Z" fill="#FFFFFF" stroke="#514765" stroke-width="1.6" stroke-linejoin="round"/>
+                        <circle cx="166" cy="151.5" r="1.1" fill="#514765"/>
+
+                        <!-- Desk line -->
+                        <line x1="36" y1="145" x2="244" y2="145" stroke="#514765" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+
+                    <h2>Welcome to your study space</h2>
+                    <p>Upload a chapter PDF above, then ask questions about concepts, summaries, or diagrams at your own pace.</p>
+
+                    <div class="empty-tips">
+                        <span class="tip-pill lilac">
+                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M8 2l1.2 3.3L12.5 6.5 9.2 7.7 8 11 6.8 7.7 3.5 6.5l3.3-1.2L8 2Z" fill="#8C73C0"/>
+                            </svg>
+                            Clear explanations
+                        </span>
+                        <span class="tip-pill sage">
+                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <rect x="2.5" y="3" width="11" height="10" rx="2" stroke="#4A6B57" stroke-width="1.4"/>
+                                <path d="M5 10l2.2-2.4 1.8 1.9 2-2.2L12.5 10" stroke="#4A6B57" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            Inline diagrams
+                        </span>
+                        <span class="tip-pill peach">
+                            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <path d="M3.5 3.5h5a2 2 0 0 1 2 2v7h-7v-9Z" stroke="#8C5A3C" stroke-width="1.3" stroke-linejoin="round"/>
+                                <path d="M12.5 3.5h-2v9h2v-9Z" stroke="#8C5A3C" stroke-width="1.3" stroke-linejoin="round"/>
+                            </svg>
+                            Page references
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Fixed Bottom Question Composer -->
+        <footer class="composer">
+            <div class="composer-inner">
+                <input
+                    type="text"
+                    id="question"
+                    class="composer-input"
+                    placeholder="Ask something about your chapter..."
+                    autocomplete="off"
+                >
+                <button type="button" id="sendBtn" class="btn btn-send" onclick="sendQuestion()">Send</button>
+            </div>
+            <p class="composer-hint">Answers and diagrams are pulled directly from your uploaded chapter PDF.</p>
+        </footer>
 
     </div>
 
     <script>
 
         let topicId = null;
+        let isProcessing = false;
+
+        const pdfFileInput = document.getElementById("pdfFile");
+        const fileLabel = document.getElementById("fileLabel");
+        const uploadBtn = document.getElementById("uploadBtn");
+        const uploadStatus = document.getElementById("uploadStatus");
+        const chatScroll = document.getElementById("chatScroll");
+        const chatBox = document.getElementById("chatBox");
+        const questionInput = document.getElementById("question");
+        const sendBtn = document.getElementById("sendBtn");
+
+        const aiAvatarSVG = `
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 4a5 5 0 0 0-3 9c.5.4.8 1 .8 1.6V15h4.4v-.4c0-.6.3-1.2.8-1.6A5 5 0 0 0 12 4Z" fill="#FFFFFF" stroke="#514765" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M10.2 17.5h3.6M11 19.7h2" stroke="#514765" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+        `;
+
+        pdfFileInput.addEventListener("change", () => {
+            if (pdfFileInput.files.length) {
+                fileLabel.textContent = pdfFileInput.files[0].name;
+                fileLabel.title = pdfFileInput.files[0].name;
+            } else {
+                fileLabel.textContent = "Choose chapter PDF...";
+                fileLabel.title = "";
+            }
+        });
+
+        questionInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                sendQuestion();
+            }
+        });
+
+        function scrollToBottom() {
+            chatScroll.scrollTop = chatScroll.scrollHeight;
+        }
+
+        function setStatus(message, type = "") {
+            uploadStatus.textContent = message;
+            uploadStatus.className = type ? `status ${type}` : "status";
+        }
+
+        function removeEmptyState() {
+            const emptyState = document.getElementById("emptyState");
+            if (emptyState) {
+                emptyState.remove();
+            }
+        }
+
+        function createAIAvatar() {
+            const avatar = document.createElement("div");
+            avatar.className = "ai-avatar";
+            avatar.innerHTML = aiAvatarSVG;
+            return avatar;
+        }
+
+        function appendUserMessage(text) {
+            removeEmptyState();
+
+            const row = document.createElement("div");
+            row.className = "message-row user";
+
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+            bubble.textContent = text;
+
+            row.appendChild(bubble);
+            chatBox.appendChild(row);
+            scrollToBottom();
+        }
+
+        function appendLoadingMessage() {
+            removeEmptyState();
+
+            const row = document.createElement("div");
+            row.className = "message-row assistant";
+            row.setAttribute("aria-label", "Generating answer");
+
+            row.appendChild(createAIAvatar());
+
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+
+            const indicator = document.createElement("div");
+            indicator.className = "typing-indicator";
+            indicator.innerHTML = "<span></span><span></span><span></span>";
+
+            bubble.appendChild(indicator);
+            row.appendChild(bubble);
+            chatBox.appendChild(row);
+            scrollToBottom();
+
+            return row;
+        }
+
+        function appendAssistantMessage(result) {
+            removeEmptyState();
+
+            const row = document.createElement("div");
+            row.className = "message-row assistant";
+
+            row.appendChild(createAIAvatar());
+
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+
+            const answer = document.createElement("p");
+            answer.className = "answer-text";
+            answer.textContent = result.answer;
+            bubble.appendChild(answer);
+
+            if (result.image) {
+                const wrapper = document.createElement("div");
+                wrapper.className = "diagram-wrapper";
+
+                const image = document.createElement("img");
+                image.className = "diagram";
+                image.alt = result.image.title || "Related diagram";
+
+                image.onload = () => {
+                    scrollToBottom();
+                };
+
+                image.onerror = () => {
+                    console.error("Image failed:", image.src);
+                    image.alt = "Unable to load diagram";
+                };
+
+                image.src = "/static/images/" + encodeURIComponent(result.image.filename);
+                wrapper.appendChild(image);
+
+                if (result.image.title) {
+                    const caption = document.createElement("div");
+                    caption.className = "diagram-caption";
+                    caption.textContent = result.image.title;
+                    wrapper.appendChild(caption);
+                }
+
+                bubble.appendChild(wrapper);
+            }
+
+            if (result.sources?.length) {
+                const sourcesDiv = document.createElement("div");
+                sourcesDiv.className = "sources";
+
+                const label = document.createElement("span");
+                label.className = "sources-label";
+                label.textContent = "Sources:";
+                sourcesDiv.appendChild(label);
+
+                result.sources.forEach((source) => {
+                    const pill = document.createElement("span");
+                    pill.className = "source-pill";
+                    pill.textContent = `Page ${source.page}`;
+                    sourcesDiv.appendChild(pill);
+                });
+
+                bubble.appendChild(sourcesDiv);
+            }
+
+            row.appendChild(bubble);
+            chatBox.appendChild(row);
+            scrollToBottom();
+        }
+
+        function appendErrorMessage(message) {
+            removeEmptyState();
+
+            const row = document.createElement("div");
+            row.className = "message-row assistant error";
+
+            row.appendChild(createAIAvatar());
+
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+            bubble.textContent = message;
+
+            row.appendChild(bubble);
+            chatBox.appendChild(row);
+            scrollToBottom();
+        }
 
         async function uploadPDF() {
-
-            const fileInput = document.getElementById("pdfFile");
-            const status = document.getElementById("uploadStatus");
-
-            if (!fileInput.files.length) {
-                status.textContent = "Please select a PDF first.";
+            if (!pdfFileInput.files.length) {
+                setStatus("Please select a PDF first.", "error");
                 return;
             }
 
+            const file = pdfFileInput.files[0];
             const formData = new FormData();
-            formData.append("file", fileInput.files[0]);
+            formData.append("file", file);
 
-            status.textContent = "Uploading and processing PDF...";
+            uploadBtn.disabled = true;
+            setStatus(`Uploading "${file.name}"...`, "info");
 
             try {
                 const response = await fetch("/upload", {
@@ -134,19 +1210,20 @@
 
                 topicId = result.topicId;
 
-                status.textContent =
-                    `Uploaded! Pages: ${result.totalPages}, Chunks: ${result.totalChunks}`;
+                setStatus(
+                    `Ready: ${file.name} · Pages: ${result.totalPages}, Chunks: ${result.totalChunks}`,
+                    "success"
+                );
 
             } catch (error) {
-                status.textContent = error.message;
+                setStatus(error.message, "error");
+            } finally {
+                uploadBtn.disabled = false;
             }
         }
 
-
         async function sendQuestion() {
-
-            const questionInput = document.getElementById("question");
-            const chatBox = document.getElementById("chatBox");
+            if (isProcessing) return;
 
             const question = questionInput.value.trim();
 
@@ -157,13 +1234,12 @@
 
             if (!question) return;
 
-            chatBox.innerHTML += `
-            <div class="message">
-                <strong>You:</strong> ${escapeHTML(question)}
-            </div>
-        `;
-
+            isProcessing = true;
+            sendBtn.disabled = true;
             questionInput.value = "";
+
+            appendUserMessage(question);
+            const loadingRow = appendLoadingMessage();
 
             try {
                 const response = await fetch("/chat", {
@@ -179,62 +1255,22 @@
 
                 const result = await response.json();
 
+                loadingRow.remove();
+
                 if (!response.ok) {
                     throw new Error(result.detail || "Chat failed");
                 }
 
-                const answerDiv = document.createElement("div");
-                answerDiv.className = "message";
-
-                const answer = document.createElement("p");
-                answer.innerHTML = "<strong>AI Tutor:</strong> ";
-                answer.appendChild(document.createTextNode(result.answer));
-                answerDiv.appendChild(answer);
-
-                if (result.sources?.length) {
-                    const sourceText = result.sources
-                        .map(source => `Page ${source.page}`)
-                        .join(", ");
-
-                    const source = document.createElement("small");
-                    source.textContent = "Sources: " + sourceText;
-                    answerDiv.appendChild(source);
-                }
-
-
-
-                if (result.image) {
-                    const image = document.createElement("img");
-
-                    image.className = "diagram";
-                    image.alt = result.image.title || "Related diagram";
-
-                    image.onload = () => {
-                        console.log("Image loaded successfully!");
-                    };
-
-                    image.onerror = () => {
-                        console.error("Image failed:", image.src);
-                        image.alt = "Unable to load diagram";
-                    };
-
-                    image.src = "/static/images/" + encodeURIComponent(result.image.filename);
-
-                    answerDiv.appendChild(image);
-                }
-
-                chatBox.appendChild(answerDiv);
+                appendAssistantMessage(result);
 
             } catch (error) {
-                chatBox.innerHTML += `<p>${escapeHTML(error.message)}</p>`;
+                loadingRow.remove();
+                appendErrorMessage(error.message);
+            } finally {
+                isProcessing = false;
+                sendBtn.disabled = false;
+                questionInput.focus();
             }
-        }
-
-
-        function escapeHTML(text) {
-            const div = document.createElement("div");
-            div.textContent = text;
-            return div.innerHTML;
         }
 
     </script>

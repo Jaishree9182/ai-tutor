@@ -42,19 +42,6 @@ async def retrieve_chunks(topic_id, question):
 
     best_matches = scores[:TOP_K]
     
-    print("Best similarity:", best_matches[0][1])
-
-    print("\nQuestion:", question)
-    print("Top matches:", best_matches)
-    
-    for index, score in best_matches:
-        print(
-            "Page:", chunks[index]["page"],
-            "| Similarity:", round(score, 3)
-    )
-
-
-
 
     if not best_matches or best_matches[0][1] < MIN_SIM:
         return []
